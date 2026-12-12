@@ -1,12 +1,62 @@
 {
+  "atrium-skoly-lavicky": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "bozi-muka-hotovo": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "bozi-muka-stavba": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
   "cerstva-vysadba-mulc": {
     "width": 4032,
     "height": 3024,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
+    ]
+  },
+  "chodnik-k-pergole": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
     ]
   },
   "chodnik-zahony-trvalek": {
@@ -14,7 +64,9 @@
     "height": 3024,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
     ]
@@ -24,9 +76,47 @@
     "height": 3024,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
+    ]
+  },
+  "drevene-schody-skalka": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "dum-pergola-travnik": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "dum-pergola-zalozeni": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
     ]
   },
   "dvorek-lavicky": {
@@ -34,9 +124,83 @@
     "height": 3024,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
+    ]
+  },
+  "dvur-bazen-hotovo": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "dvur-bazen-zalozeni": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "hortenzie-u-terasy": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "jezirko-kamenne-terasy": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "jezirko-sucha-zidka": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "jezirko-vysadba": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
     ]
   },
   "kaceni-jehlicnanu": {
@@ -44,9 +208,47 @@
     "height": 4032,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
+    ]
+  },
+  "kamenna-cesta-rozchodniky": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "kamenne-koryto": {
+    "width": 3000,
+    "height": 2250,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2400
+    ]
+  },
+  "kamenne-schody-svah": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
     ]
   },
   "kruhove-posezeni-spalky": {
@@ -54,9 +256,47 @@
     "height": 3024,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
+    ]
+  },
+  "lavice-kolem-stromu": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "mlatova-cesta-zahony": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "mlatove-posezeni-zidka": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
     ]
   },
   "navrh-zahrady-plan": {
@@ -64,6 +304,7 @@
     "height": 677,
     "widths": [
       480,
+      720,
       794
     ]
   },
@@ -72,6 +313,7 @@
     "height": 677,
     "widths": [
       480,
+      720,
       794
     ]
   },
@@ -80,9 +322,47 @@
     "height": 3024,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
+    ]
+  },
+  "ohniste-suche-zidky": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "ohniste-travnik-brizy": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "ostruvek-skalka-vecer": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
     ]
   },
   "posezeni-pod-brizou": {
@@ -90,7 +370,9 @@
     "height": 3024,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
     ]
@@ -100,7 +382,9 @@
     "height": 2059,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
     ]
@@ -110,7 +394,9 @@
     "height": 3024,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
     ]
@@ -120,7 +406,9 @@
     "height": 3024,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
     ]
@@ -130,7 +418,9 @@
     "height": 4032,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
     ]
@@ -140,9 +430,35 @@
     "height": 3024,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
+    ]
+  },
+  "prirodni-zahrada-jaro": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "prirodni-zahrada-leto": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
     ]
   },
   "prorezavka-keru": {
@@ -150,7 +466,9 @@
     "height": 4032,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
     ]
@@ -160,9 +478,35 @@
     "height": 4032,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
+    ]
+  },
+  "rozchodniky-kamenna-cesta": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "sasanky-hortenzie": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
     ]
   },
   "schody-prazce-balvany": {
@@ -170,9 +514,71 @@
     "height": 3024,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
+    ]
+  },
+  "skalka-u-domu": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "slapaky-ke-kadi": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "slapaky-kolem-stromu": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "slapaky-materidouska-rozchodnik": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "slapaky-prazce-kere": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
     ]
   },
   "sterkova-plocha-hotovo": {
@@ -180,7 +586,9 @@
     "height": 3024,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
     ]
@@ -190,7 +598,9 @@
     "height": 3024,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
     ]
@@ -200,7 +610,9 @@
     "height": 3024,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
     ]
@@ -210,9 +622,23 @@
     "height": 3024,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
+    ]
+  },
+  "svah-schody-vysadba": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
     ]
   },
   "terenni-upravy-svah": {
@@ -220,9 +646,83 @@
     "height": 3024,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
+    ]
+  },
+  "trapatky-hortenzie-plot": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "travnik-trvalkovy-zahon": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "travy-u-plotu": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "tulipany-mlatova-cesta": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "tulipany-zahradni-domek": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "vnitroblok-slapaky": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
     ]
   },
   "vycisteny-pozemek": {
@@ -230,7 +730,9 @@
     "height": 3024,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
     ]
@@ -240,9 +742,23 @@
     "height": 3024,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
+    ]
+  },
+  "vyvysene-zahony-drevo": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
     ]
   },
   "zahon-denivky-detail": {
@@ -250,9 +766,35 @@
     "height": 3024,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
+    ]
+  },
+  "zahon-kasna-corten": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "zahon-u-kamenne-podezdivky": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
     ]
   },
   "zahon-u-terasy-gabiony": {
@@ -260,9 +802,47 @@
     "height": 3024,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
+    ]
+  },
+  "zahon-u-zdi-travnik": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "zahon-u-ziveho-plotu": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ]
+  },
+  "zahon-u-zluteho-domu": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
     ]
   },
   "zahrada-trvalky-podzim": {
@@ -270,7 +850,9 @@
     "height": 3024,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
     ]
@@ -280,9 +862,23 @@
     "height": 2448,
     "widths": [
       480,
+      720,
       960,
+      1280,
       1600,
       2400
+    ]
+  },
+  "zelena-strecha": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
     ]
   }
 }

@@ -32,6 +32,7 @@ export default function Kontakt() {
         secondary={ZAVOLAT}
         foto="kruhove-posezeni-spalky"
         pos="50% 60%"
+        druha={{ foto: "lavice-kolem-stromu", pos: "50% 60%" }}
       />
 
       <section className="section" id="poptavka" aria-labelledby="poptavka-h" style={{ "--hm": 2 } as CSSProperties}>
@@ -39,7 +40,9 @@ export default function Kontakt() {
           <div className="grid fill split-fill">
             <div className="split-col foto-col span-5">
               <div className="section-head">
-                <h2 id="poptavka-h">Napište nám o&nbsp;Vaší zahradě</h2>
+                <h2 id="poptavka-h">
+                  Napište nám o&nbsp;Vaší zahradě
+                </h2>
                 <p>
                   Formulář otevře Vaši poštovní aplikaci s&nbsp;připravenou zprávou. Ozveme se a&nbsp;domluvíme si
                   schůzku u&nbsp;Vás na zahradě. Můžete také zavolat na{" "}
@@ -52,7 +55,7 @@ export default function Kontakt() {
                   name="zahrada-trvalky-podzim"
                   alt={alt("zahrada-trvalky-podzim")}
                   className="frame__img"
-                  sizes={sizesFor("zahrada-trvalky-podzim", 519, 460)}
+                  sizes={sizesFor("zahrada-trvalky-podzim", 519, 460, [342, 420])}
                 />
               </div>
             </div>
@@ -117,11 +120,13 @@ export default function Kontakt() {
         </div>
       </section>
 
-      <section className="section" id="kdo-jsem" data-moment="word-highlight" aria-labelledby="kdo-jsem-h">
+      <section className="section ground-surface" id="kdo-jsem" data-moment="word-highlight" aria-labelledby="kdo-jsem-h">
         <div className="wrap">
           <div className="grid fill split-fill">
             <div className="span-5 kdo-jsem">
-              <h2 id="kdo-jsem-h">Kdo se o&nbsp;Vaši zahradu postará</h2>
+              <h2 id="kdo-jsem-h">
+                Kdo se o&nbsp;Vaši zahradu postará
+              </h2>
               <p className="mo-wh__text">
                 Tvorba zahrad je nejen prací, ale i&nbsp;<strong>vášní a&nbsp;zálibou</strong>. Rád se postavím novým
                 výzvám, které skýtají neotřelé požadavky klientů.

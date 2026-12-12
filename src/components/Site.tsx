@@ -5,7 +5,8 @@ import ZsMark from "@/components/ZsMark";
 import ZsWordmark from "@/components/ZsWordmark";
 
 /*
- * Kostra každé stránky podle kitu taste-skill: pevná lišta (nav-centre),
+ * Kostra každé stránky podle kitu taste-skill: pevná lišta (nav-centre: logo vlevo,
+ * slova uprostřed, telefon a hlavní akce vpravo),
  * <main> se sekcemi, poslední obrazovka footer.closing (close-photo na tmavém
  * podkladu) a na telefonu akční lišta. Vše je statický HTML — chování
  * (mobilní menu, lišta) přidává po načtení system.js z kitu.
@@ -57,6 +58,9 @@ function SiteHeader({ current }: { current?: PageKey }) {
           ))}
         </nav>
         <div className="nav__actions">
+          <a className="nav__link nav__tel" href={ZAVOLAT.href} aria-label={ZAVOLAT.label}>
+            {SITE.telefon.replace("+420 ", "")}
+          </a>
           <a className="btn btn--primary" href={withBase(AKCE.href)}>
             {AKCE.label}
           </a>
@@ -86,7 +90,9 @@ function Closing({ close }: { close: Close }) {
         <div className="closing__cta close--photo">
           <div className="section-head--split">
             <div>
-              <h2 id="close-h">Pojďme se potkat nad Vaší zahradou</h2>
+              <h2 id="close-h">
+                Pojďme se potkat nad Vaší zahradou
+              </h2>
               <p className="t-lead">
                 Všechno začíná nezávaznou schůzkou u&nbsp;Vás na zahradě. Probereme Vaše představy a&nbsp;možnosti, jak je uskutečnit.
               </p>

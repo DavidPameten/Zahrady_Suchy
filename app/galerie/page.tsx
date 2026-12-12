@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { stranka } from "@/meta";
 import Site, { AKCE, ZAVOLAT } from "@/components/Site";
 import HeroSplit from "@/components/HeroSplit";
-import Photo from "@/components/Photo";
 import Galerie from "@/components/Galerie";
 import { alt } from "@/data/fotky";
-import { SVAH } from "@/data/galerie";
+import Promeny from "@/components/Promeny";
+import PromenyPosuvne from "@/components/PromenyPosuvne";
+import { DVOJICE, POSUVNE } from "@/data/promeny";
 
 export const metadata: Metadata = stranka({
   title: "Galerie",
@@ -14,11 +15,9 @@ export const metadata: Metadata = stranka({
   path: "/galerie/",
 });
 
-/* Rozdáno skillem: moment photo-chapters (#svah). Žádná fotka se na stránce
-   neopakuje: hero, tři kapitoly svahu, 16 fotek galerie a závěr jsou různé. */
-
-/** Kapitoly fotek: na šířku obsahu, na tabletu a telefonu na výšku ořez do vysokého rámečku. */
-const CHAPTER_SIZES = "(min-width: 1280px) 1280px, (min-width: 1024px) 100vw, (orientation: portrait) 200vw, 100vw";
+/* Pod úvodem „Zahrady před a po": nejdřív tři zahrady s posuvníkem (fotky focené ze stejného
+   místa), pak „Další zahrady před a po" jako dvojice fotek vedle sebe — a pod nimi tři kategorie
+   galerie. Žádná fotka se na stránce neopakuje: hero, dvojice, 50 fotek galerie a závěr jsou různé. */
 
 export default function GaleriePage() {
   return (
@@ -31,27 +30,16 @@ export default function GaleriePage() {
         secondary={ZAVOLAT}
         foto="chodnik-zahony-trvalek"
         pos="50% 55%"
+        druha={{ foto: "dvorek-lavicky" }}
       />
 
-      <section className="section" id="svah" data-moment="photo-chapters" aria-labelledby="svah-h">
-        <div className="wrap mo-ph">
-          <div className="mo-ph__head">
-            <h2 id="svah-h">Proměna zahrady ve svahu</h2>
-            <p>Svah mezi břízami od terénních úprav po hotovou zpevněnou plochu.</p>
-          </div>
-          <ol className="mo-ph__list">
-            {SVAH.map((ch) => (
-              <li className="mo-ph__ch" key={ch.foto}>
-                <figure className="mo-ph__pic">
-                  <Photo name={ch.foto} alt={alt(ch.foto)} sizes={CHAPTER_SIZES} />
-                </figure>
-                <h3>{ch.title}</h3>
-                <p>{ch.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <PromenyPosuvne
+        id="promeny"
+        title={<>Zahrady před a&nbsp;po</>}
+        lead={<>Stejné místo na začátku prací a&nbsp;po dokončení.</>}
+        items={POSUVNE}
+      />
+      <Promeny id="promeny-dalsi" title={<>Další zahrady před a&nbsp;po</>} items={DVOJICE} surface />
 
       <Galerie />
     </Site>

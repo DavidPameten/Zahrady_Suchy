@@ -10,8 +10,12 @@ export type GalerieKategorie = {
 
 /**
  * Fotogalerie po kategoriích. Bez popisků pod fotkami — co na fotce je,
- * říká alt text (src/data/fotky.ts). Počty drží plné řady (6, 6, 4).
- * Nová fotka: přidat jméno do kategorie a alt do fotky.ts.
+ * říká alt text (src/data/fotky.ts).
+ *
+ * Počty drží plné řady: hotové zahrady a kámen jsou ve třech sloupcích (15 fotek = 5 řad),
+ * záhony ve čtyřech (20 fotek = 5 řad). Kdo přidá fotku, přidá jich tolik, aby řady zůstaly
+ * plné (po třech, po čtyřech) — jinak v poslední řadě zůstane díra.
+ * Fotky z dvojic „před a po" (promeny.ts) sem nepatří — na stránce galerie by byly dvakrát.
  */
 export const KATEGORIE: GalerieKategorie[] = [
   {
@@ -19,12 +23,21 @@ export const KATEGORIE: GalerieKategorie[] = [
     nazev: "Hotové zahrady",
     uvod: "Zahrady, které už žijí svým životem — od posezení po dětské koutky.",
     fotky: [
-      "kruhove-posezeni-spalky",
+      "ohniste-travnik-brizy",
+      "kamenna-cesta-rozchodniky",
+      "vnitroblok-slapaky",
       "zahrada-trvalky-podzim",
+      "travy-u-plotu",
       "posezeni-pod-brizou",
-      "dvorek-lavicky",
+      "chodnik-k-pergole",
+      "lavice-kolem-stromu",
       "detske-hriste-houpacky",
+      "mlatove-posezeni-zidka",
+      "ostruvek-skalka-vecer",
+      "skalka-u-domu",
+      "zahon-u-zdi-travnik",
       "predzahradka-slapaky",
+      "travnik-trvalkovy-zahon",
     ],
   },
   {
@@ -32,12 +45,26 @@ export const KATEGORIE: GalerieKategorie[] = [
     nazev: "Zahradní záhony a\u00a0výsadby",
     uvod: "Trvalkové záhony, trávy a\u00a0dřeviny krátce po výsadbě i\u00a0v\u00a0plné síle.",
     fotky: [
+      "slapaky-materidouska-rozchodnik",
+      "sasanky-hortenzie",
       "zahon-denivky-detail",
+      "trapatky-hortenzie-plot",
       "zahon-u-terasy-gabiony",
+      "tulipany-mlatova-cesta",
+      "hortenzie-u-terasy",
       "nova-zahrada-terasa",
+      "rozchodniky-kamenna-cesta",
+      "zahon-u-ziveho-plotu",
+      "mlatova-cesta-zahony",
+      "atrium-skoly-lavicky",
       "cerstva-vysadba-mulc",
+      "tulipany-zahradni-domek",
+      "slapaky-prazce-kere",
+      "zahon-u-kamenne-podezdivky",
+      "zahon-kasna-corten",
       "predzahradka-gabiony-vysadba",
-      "zalozeni-zahonu-kruh",
+      "zahon-u-zluteho-domu",
+      "slapaky-kolem-stromu",
     ],
   },
   {
@@ -45,29 +72,21 @@ export const KATEGORIE: GalerieKategorie[] = [
     nazev: "Kámen a\u00a0dřevo v\u00a0zahradě",
     uvod: "Suché zídky, štěrkové záhony a\u00a0schody z\u00a0pražců — přírodní materiály a\u00a0ruční práce.",
     fotky: [
+      "jezirko-sucha-zidka",
+      "kamenne-schody-svah",
+      "kamenne-koryto",
+      "ohniste-suche-zidky",
       "sucha-zidka-stavba",
-      "sterkovy-zahon-balvany",
+      "drevene-schody-skalka",
       "schody-prazce-balvany",
+      "jezirko-kamenne-terasy",
+      "sterkovy-zahon-balvany",
+      "zelena-strecha",
+      "vyvysene-zahony-drevo",
+      "jezirko-vysadba",
       "prazcove-schody-detail",
+      "slapaky-ke-kadi",
+      "svah-schody-vysadba",
     ],
   },
 ];
-
-/** Proměna zahrady ve svahu mezi břízami — tři fotky jednoho místa (galerie). */
-export const SVAH = [
-  {
-    foto: "terenni-upravy-svah",
-    title: "Terénní úpravy zahrady",
-    text: "Svah mezi břízami se nejdřív upravil a\u00a0připravil pro novou plochu.",
-  },
-  {
-    foto: "sterkova-plocha-svah",
-    title: "Štěrková plocha v\u00a0zahradě",
-    text: "Štěrková plocha s\u00a0ocelovou obrubou se zapustila do svahu.",
-  },
-  {
-    foto: "sterkova-plocha-hotovo",
-    title: "Hotová zahrada ve svahu",
-    text: "Zpevněná štěrková plocha mezi břízami, připravená k\u00a0posezení.",
-  },
-] as const satisfies readonly { foto: PhotoName; title: string; text: string }[];

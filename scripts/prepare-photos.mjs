@@ -11,7 +11,10 @@ import sharp from "sharp";
 const SRC = "photos-src";
 const OUT = "public/photos";
 const MANIFEST = "src/data/photos-manifest.json";
-const WIDTHS = [480, 960, 1600, 2400];
+// 720 a 1280 jsou mezistupně pro dvojice „před a po" a dlaždice galerie: fotka široká 628 px
+// (nebo 342 px na telefonu s dvojnásobnou hustotou) by jinak stahovala 960 px, tedy skoro
+// dvakrát tolik dat, než potřebuje.
+const WIDTHS = [480, 720, 960, 1280, 1600, 2400];
 const QUALITY = 78;
 
 const files = (await readdir(SRC)).filter((f) => /\.(jpe?g|png)$/i.test(f));

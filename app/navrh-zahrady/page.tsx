@@ -38,6 +38,7 @@ export default function NavrhZahrady() {
         secondary={ZAVOLAT}
         foto="zahon-u-terasy-gabiony"
         pos="50% 55%"
+        druha={{ foto: "chodnik-k-pergole" }}
       />
 
       <section className="section" id="projekt" aria-labelledby="projekt-h">
@@ -45,7 +46,9 @@ export default function NavrhZahrady() {
           <div className="grid fill split-fill">
             <div className="span-5">
               <div className="section-head">
-                <h2 id="projekt-h">Co v&nbsp;návrhu zahrady řešíme</h2>
+                <h2 id="projekt-h">
+                  Co v&nbsp;návrhu zahrady řešíme
+                </h2>
                 <p>
                   Každé realizaci předchází projekt, díky kterému si lépe dokážete představit, jak bude
                   Vaše zahrada vypadat.
@@ -71,7 +74,7 @@ export default function NavrhZahrady() {
         </div>
       </section>
 
-      <section className="section statement" id="slovo" data-moment="word-highlight" aria-labelledby="slovo-h">
+      <section className="section statement ground-surface" id="slovo" data-moment="word-highlight" aria-labelledby="slovo-h">
         <div className="wrap">
           <h2 className="t-label" id="slovo-h">
             Návrh zahrady s&nbsp;Vámi

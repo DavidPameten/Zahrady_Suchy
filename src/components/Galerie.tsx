@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import Photo, { type PhotoName } from "@/components/Photo";
 import { alt } from "@/data/fotky";
 import { KATEGORIE } from "@/data/galerie";
@@ -8,10 +8,12 @@ import { KATEGORIE } from "@/data/galerie";
 const VSECHNY = KATEGORIE.flatMap((k) => k.fotky);
 
 /**
- * Fotogalerie: tři sekce kategorií (každá jinak rozvržená — sousední sekce
- * nesdílí rozvržení) a náhled přes celou obrazovku nad nativním <dialog>:
- * showModal() dává focus trap i zavření Escapem, šipky a tah prstem listují.
- * Bez popisků — fotku popisuje alt text.
+ * Fotogalerie: tři sekce kategorií, v každé stejně velké dlaždice v plných řadách — první a třetí
+ * sekce ve třech sloupcích, prostřední ve čtyřech (sousední sekce tak nevypadají stejně). Na
+ * počítači je každá sekce dvě obrazovky a pět řad si výšku rozdělí; na telefonu jsou dva sloupce
+ * a dlaždice 3 : 2 (lichá poslední fotka jde přes oba).
+ * Náhled přes celou obrazovku je nativní <dialog>: showModal() dává focus trap i zavření
+ * Escapem, šipky a tah prstem listují. Bez popisků — fotku popisuje alt text.
  */
 export default function Galerie() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -55,63 +57,62 @@ export default function Galerie() {
     return () => window.removeEventListener("keydown", onKey);
   }, [index, step]);
 
-  const fotky = (list: PhotoName[], className: string, sizes: string) => (
-    <ul className={`fotky ${className}`}>
-      {list.map((f) => (
-        <li key={f}>
-          <button
-            type="button"
-            className="fotka"
-            onClick={() => open(f)}
-            aria-haspopup="dialog"
-            aria-label={`Zvětšit fotku: ${alt(f)}`}
-          >
-            <Photo name={f} alt={alt(f)} sizes={sizes} />
-          </button>
-        </li>
-      ))}
-    </ul>
-  );
+  /** Kolik místa fotka potřebuje (dlaždice je ořez „cover" z fotky 4 : 3). */
+  const SIZES = {
+    3: "(min-width: 1024px) 420px, (min-width: 640px) 34vw, 50vw",
+    4: "(min-width: 1024px) 400px, (min-width: 640px) 34vw, 50vw",
+  } as const;
+
+  const fotky = (k: (typeof KATEGORIE)[number], cols: 3 | 4) => {
+    // telefon má dva sloupce: lichá poslední fotka jde přes oba (jinak by vedle ní zůstala díra)
+    const licha = k.fotky.length % 2 === 1;
+    return (
+      <ul className={`fotky fotky--plna fotky--${cols}`} data-spolu="rady">
+        {k.fotky.map((f, i) => {
+          const siroka = licha && i === k.fotky.length - 1;
+          return (
+            <li key={f} className={siroka ? "je-siroka" : undefined}>
+              <button
+                type="button"
+                className="fotka"
+                onClick={() => open(f)}
+                aria-haspopup="dialog"
+                aria-label={`Zvětšit fotku: ${alt(f)}`}
+              >
+                <Photo name={f} alt={alt(f)} sizes={siroka ? SIZES[cols].replace("50vw", "100vw") : SIZES[cols]} />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    );
+  };
 
   const head = (k: (typeof KATEGORIE)[number]) => (
-    <div className="section-head">
+    <div className="section-head head-split">
       <h2 id={`${k.id}-h`}>{k.nazev}</h2>
       <p>{k.uvod}</p>
     </div>
   );
 
-  const [hotove, vysadby, kamen] = KATEGORIE;
   const current = index !== null ? VSECHNY[index] : null;
 
   return (
     <>
-      {/* Hotové zahrady: text vlevo, šest fotek ve dvou sloupcích vpravo (pravý sloupec na lince splitů) */}
-      <section className="section" id={hotove.id} aria-labelledby={`${hotove.id}-h`}>
-        <div className="wrap">
-          <div className="grid fill split-fill">
-            <div className="span-5">{head(hotove)}</div>
-            {fotky(hotove.fotky, "fotky--2 fill-rows span-6 start-7", "(min-width: 1024px) 320px, 50vw")}
+      {KATEGORIE.map((k, i) => (
+        <section
+          className={i % 2 === 1 ? "section ground-surface" : "section"}
+          id={k.id}
+          aria-labelledby={`${k.id}-h`}
+          style={{ "--h": 2, "--hm": 1 } as CSSProperties}
+          key={k.id}
+        >
+          <div className="wrap">
+            {head(k)}
+            {fotky(k, k.id === "vysadby" ? 4 : 3)}
           </div>
-        </div>
-      </section>
-
-      {/* Záhony a výsadby: nadpis nahoře, šest fotek ve třech sloupcích přes celou šířku */}
-      <section className="section" id={vysadby.id} aria-labelledby={`${vysadby.id}-h`}>
-        <div className="wrap">
-          {head(vysadby)}
-          {fotky(vysadby.fotky, "fotky--3 fit fill-rows", "(min-width: 1024px) 420px, (min-width: 640px) 33vw, 50vw")}
-        </div>
-      </section>
-
-      {/* Kámen a dřevo: text vlevo, čtyři fotky 2 × 2 vpravo */}
-      <section className="section" id={kamen.id} aria-labelledby={`${kamen.id}-h`}>
-        <div className="wrap">
-          <div className="grid fill split-fill">
-            <div className="span-5">{head(kamen)}</div>
-            {fotky(kamen.fotky, "fotky--2 fill-rows span-6 start-7", "(min-width: 1024px) 460px, 80vw")}
-          </div>
-        </div>
-      </section>
+        </section>
+      ))}
 
       <dialog
         ref={dialogRef}

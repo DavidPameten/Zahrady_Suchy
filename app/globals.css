@@ -9,22 +9,26 @@
 @import "../public/assets/ui/cards.css" layer(kit);
 @import "../public/assets/layout/layout.css" layer(kit);
 
-/* Šimonovy barvy a písma pro kit — vygenerováno skillem:
-   start.mjs brand --page service --bg #faf7f0 --ink #1f2a21 --accent #57661c
-   --surface #f2ede2 --muted #49564a --type lora --radius soft
-   Kontrasty: ink na bg 13.9:1, muted 7.2:1, akce moss s krémovým textem 6.3:1.
-   Olivová z loga (#8f9d24) nese jen logo — jako text má 2.8:1. */
+/* Šimonovy barvy a písma pro kit — vygenerováno skillem (blok :root tak, jak ho vytiskl):
+   start.mjs brand --page service --bg #f8f7f1 --ink #1d2119 --accent #4f6119
+   --surface #ecefdf --muted #596154 --type bricolage --radius round
+   Vlastní podoba tohoto webu (žádný jiný náš web ji nemá): teplá bílá, druhý podklad do zelena,
+   jedna barva značky (mechová) na akce, nadpisy grotesk Bricolage jedním hlasem — bez kurzívy
+   a bez druhé barvy. Proti výpisu skillu jsou upravené jen tři tmavé barvy (--p-inv-bg, -surface,
+   -muted): závěr není skoro černý, ale tmavě zelený. Tlačítko na něm zůstává světlé jako u skillu
+   (hlavní akce má na webu jednu podobu — kontrola skillu třetí barvu tlačítka nepustí).
+   Olivová z loga (#8f9d24) jinak nese jen logo — jako text má na světlém 2.8:1. */
 :root {
-  --p-bg: #faf7f0; --p-surface: #f2ede2; --p-ink: #1f2a21; --p-muted: #49564a;
-  --p-accent: #57661c; --p-accent-ink: #faf7f0; --p-action: #57661c; --p-action-ink: #faf7f0;
-  --p-inv-bg: #1f2a21; --p-inv-surface: #2c362d; --p-inv-ink: #faf7f0; --p-inv-muted: #9fa29a;
-  --p-inv-accent: #faf7f0; --p-inv-accent-ink: #1f2a21; --p-inv-action: #faf7f0; --p-inv-action-ink: #1f2a21;
-  --font-display: var(--font-lora), Georgia, serif;
-  --font-text: var(--font-nunito), system-ui, sans-serif;
+  --p-bg: #f8f7f1; --p-surface: #ecefdf; --p-ink: #1d2119; --p-muted: #596154;
+  --p-accent: #4f6119; --p-accent-ink: #f8f7f1; --p-action: #4f6119; --p-action-ink: #f8f7f1;
+  --p-inv-bg: #24301a; --p-inv-surface: #303d25; --p-inv-ink: #f8f7f1; --p-inv-muted: #aab3a0;
+  --p-inv-accent: #f8f7f1; --p-inv-accent-ink: #1d2119; --p-inv-action: #f8f7f1; --p-inv-action-ink: #1d2119;
+  --font-display: var(--font-nadpis), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-text: var(--font-sans), "Figtree", system-ui, sans-serif;
   --display-weight: 400;
-  --display-tracking: -0.015em;
-  --display-tracking-xl: -0.02em;
-  --ly-scale: 1.02;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --display-stretch: 96%;
   --olive: #8f9d24;
 }
 
@@ -56,14 +60,11 @@
   html:not([data-motion="off"]) body .footer ul a { background-image: none !important; }
 }
 
-/* Na telefonu přesně dvě obrazovky (--hm): tři kroky (úvod, fotky o kus nižší, aby se vešly),
-   trojice fotek (údržba) a kroky realizace — moment je na telefonu statický seznam, jehož výšku
-   jinak určuje jen obsah (moment.css), proto min-height s vyšší vahou */
+/* Na telefonu přesně dvě obrazovky (--hm): tři kroky (úvod, fotky o kus nižší, aby se vešly)
+   a trojice fotek (údržba) */
 @media (max-width: 639px) {
   #postup, #stromy { --hm: 2; }
   #postup .panel { --p-h: 240px; }
-  main > #co-umime[data-moment]:not(.is-live) { min-height: calc(2 * 100vh); min-height: calc(2 * 100lvh); }
-  main > #co-umime[data-moment]:not(.is-live) .mo-pc__visual > img { aspect-ratio: 3 / 2; max-height: none; }
 }
 
 /* Nízké obrazovky (notebook 1366×768, Full HD se zvětšením 125 %, telefon na šířku): kit drží sekci
@@ -198,3 +199,260 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 .viewer__btn:hover { background: rgb(250 247 240 / 0.12); }
 .viewer__count { min-width: 64px; text-align: center; font: 500 14px/1 var(--font-text); }
 
+/* ══ Vlastní podoba webu Zahrady Suchý (prosinec 2026) ═══════════════════════════════
+   Kit beze změny; tady jen to, co k podobě tohoto webu patří navíc: telefon v liště, nadpis
+   sekce s úvodem vedle sebe a seznam služeb s fotkou, která se mění podle řádku. */
+
+/* Úvod: věta nadpisu, která drží pohromadě (.veta), začíná na vlastním řádku — „Zahrada." je první
+   řádek, slogan pod ním. Vedle fotky (od 1024 px) je nadpis o stupeň menší, aby se „Místo
+   nekonečných" vešlo na jeden řádek sloupce; na telefonu a tabletu má velikost kitu. */
+.hero h1 .veta { display: inline-block; }
+@media (min-width: 1024px) { :root { --ly-scale: 0.74; } }
+/* nejužší počítačová šířka: s viditelným posuvníkem je sloupec o 15 px užší a slogan by se zalomil na čtyři řádky */
+@media (min-width: 1024px) and (max-width: 1099px) { :root { --ly-scale: 0.68; } }
+@media (min-width: 1280px) { :root { --ly-scale: 0.86; } }
+
+/* Lišta: telefon jako text vedle hlavního tlačítka (jen kde je místo) */
+.nav__tel { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 1279px) { .nav__actions > .nav__tel { display: none; } }
+
+/* Nadpis sekce a úvodní věta vedle sebe: nadpis vlevo, věta vpravo u jeho paty. Věta začíná na
+   společné lince splitů (sloupec 7) — tam, kde na stránce začínají i fotky vedle textu. */
+@media (min-width: 1024px) {
+  .section-head.head-split { max-width: none; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+  .section-head.head-split > :is(h1, h2) { grid-column: 1 / span 6; }
+  .section-head.head-split > p { grid-column: 7 / -1; max-width: 44ch; }
+}
+
+/* Služby: seznam vedle jedné fotky, která se mění podle řádku pod ukazatelem (vzhled „peek"
+   z kitu: tečka za názvem a tmavší linka u řádku, který je vidět; chování nese SluzbyPeek.tsx).
+   Slova vlevo, fotka vpravo na společné lince splitů (sloupec 7) přes celou výšku sekce —
+   stejně jako u ostatních splitů webu. */
+.peek__words { display: flex; flex-direction: column; gap: var(--s-5); }
+.peek__words > .section-head { margin-bottom: var(--s-3); }
+/* fotky ostatních služeb leží v rámečku neviditelné (ne display: none): načtou se líně, až se
+   sekce blíží, a výměna je pak okamžitá */
+.peek__frame > .frame__img[data-off] { visibility: hidden; }
+/* název služby písmem nadpisů; odkazem je název a jeho ::before pokrývá celý řádek, takže kliknout
+   jde kamkoli (popis sám odkazem není) */
+.peek .rows > li { position: relative; }
+.peek .rows a.rows__name { min-height: 44px; font: var(--display-weight) clamp(24px, 2.1vw, 30px)/1.15 var(--font-display); font-stretch: var(--display-stretch, 100%); letter-spacing: var(--display-tracking); text-decoration: none; }
+.peek .rows a.rows__name::before { content: ""; position: absolute; inset: 0; }
+.peek .rows a.rows__name:is(:hover, :focus-visible) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+
+/* Tři kroky na menším notebooku (1024–1279 px): kit tam karty s panelem řadí po dvou a třetí
+   roztáhne přes celý řádek (panel je stavěný na ukázky aplikací). Tady jsou v panelech fotky,
+   takže zůstávají tři vedle sebe — žádná osamocená karta s roztaženou fotkou. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #postup .grid > .card.span-4:has(> .panel) { grid-column: auto / span 4; }
+}
+
+/* Telefon:
+   — O nás a Služby: fotka (4 : 5) hned pod textem, sekce je vysoká podle obsahu. Dřív měla sekce
+     přesně dvě obrazovky a mezi textem a fotkou zůstával prázdný pruh.
+   — Závěr: výzva s fotkou (4 : 3) a hned pod ní patička. Kit dělal ze závěru dvě celé obrazovky
+     s mezerou přes čtvrt obrazovky mezi fotkou a patičkou a s prázdným místem pod ní. */
+@media (max-width: 639px) {
+  :is(#o-nas, #sluzby) .split-fill { display: flex; flex-direction: column; gap: var(--s-6); }
+  #o-nas .develop, #sluzby .split-fill > .frame--fill { flex: none; height: auto; min-height: 0; aspect-ratio: 4 / 5; }
+  footer.closing:has(> .wrap > .closing__cta > .close__media) { --hm: 1; }
+  footer.closing:has(> .wrap > .closing__cta > .close__media) > .wrap { grid-template-rows: auto auto; row-gap: var(--s-8); }
+  .closing__cta > .close__media { flex: none; aspect-ratio: 4 / 3; min-height: 0; }
+  .closing__links > .grid { row-gap: var(--s-4); }
+}
+
+
+/* ══ Bez prázdných ploch, bez připnutých fotek (prosinec 2026) ════════════════════════
+   Kit dává každé sekci výšku okna. Ve vysokém okně (okno na výšku, velký monitor) pak pod
+   krátkým obsahem zůstávala prázdná plocha přes půl obrazovky. Tady: „obrazovka" sekce (--obr)
+   je na počítači nejvýš 4 : 3 k šířce okna a nejvýš 960 px, a obsah, který je kratší, se do
+   sekce roztáhne (fotky kroků, sloupec služeb, druhá fotka v úvodu). Na běžném notebooku
+   i na monitoru 4 : 3 (1440 × 900, 1366 × 768, 1152 × 864) je výška stejná jako dřív. */
+@media (min-width: 1024px) {
+  :root { --obr: min(100vh, 75vw, 960px); }
+  @supports (height: 100svh) { :root { --obr: min(100svh, 75vw, 960px); } }
+  main > :is(section, .section):not(.hero, .section--hero, .is-live), footer.closing { min-height: calc(var(--h, 1) * var(--obr)); }
+  /* úvod smí být o něco vyšší (do 1080 px): na Full HD přes celou obrazovku tak pod ním nezbude pruh */
+  main > :is(.hero, .section--hero) { min-height: min(100vh, 75vw, 1080px); }
+  @supports (height: 100svh) { main > :is(.hero, .section--hero) { min-height: min(100svh, 75vw, 1080px); } }
+
+  /* tři kroky: karty sahají k patě sekce, zbylou výšku si vezmou jejich fotky */
+  #postup .wrap > .grid { flex: 1 0 auto; }
+
+  /* služby: sloupec se slovy je stejně vysoký jako fotka, odkaz do galerie sedí u její paty */
+  .split-fill > .peek__words { align-self: stretch; }
+  .peek__words > :last-child:not(.rows, .section-head) { margin-top: auto; }
+}
+
+/* Úvod s druhou fotkou (HeroSplit, třída hero--duo; podstránky): pod textem menší fotka, která
+   vyplní zbytek sloupce až k patě velké fotky — pod tlačítky tak nezůstává prázdná čtvrtina
+   obrazovky. Jen kde na ni zbývá aspoň 160 px výšky (okno od 1100 × 820); jinde se fotka
+   nevykreslí ani nestahuje. */
+.hero__druha { display: none; }
+.hero--split .hero__media { margin: 0; }
+@media (min-width: 1100px) and (min-height: 820px) {
+  .hero--duo .hero-text.hero__grid { grid-template-rows: auto minmax(160px, 1fr); row-gap: var(--s-7); }
+  .hero--duo .hero__text { grid-row: 1; }
+  .hero--duo .hero__media { grid-row: 1 / span 2; position: relative; }
+  .hero--duo .hero__druha { display: block; grid-column: 1 / span 5; grid-row: 2; position: relative; margin: 0; min-height: 0; border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+  .hero__druha > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--ly-pos, 50% 50%); }
+}
+
+/* Úvod úvodní stránky (HeroPredPo): nahoře slova, pod nimi jedna zahrada „Před" a „Po" v jednom
+   rámu s posuvníkem přes celou šířku — pod slovy nezůstává prázdno, protože rám si vezme zbytek
+   první obrazovky (aspoň 240 px, na počítači 320 px; nižší okno úvod prodlouží). Od 1024 px stojí
+   nadpis vlevo a věta s tlačítky vpravo: obojí začíná na stejné výšce, tlačítka sedí u paty
+   nadpisu. Nadpis má stejnou velikost jako na podstránkách. */
+.hero--predpo .hero__in { height: 100%; }
+.hero__slova { display: flex; flex-direction: column; }
+.hero__slova > h1 { margin-top: var(--s-4); }
+.hero__bok { margin-top: var(--s-5); }
+.hero__bok > .btn-row { margin-top: var(--s-6); }
+.srovnani.hero__srovnani { flex: 1 1 auto; aspect-ratio: auto; min-height: 240px; margin-top: var(--s-6); }
+@media (min-width: 1024px) {
+  .hero__slova { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-4); align-items: stretch; }
+  .hero__slova > .hero__kicker { grid-column: 1 / -1; }
+  /* věta a tlačítka začínají na společné lince stránky (sloupec 7), stejně jako věty v sekcích */
+  .hero__slova > h1 { grid-column: 1 / span 6; margin-top: 0; }
+  .hero__bok { grid-column: 7 / -1; margin-top: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .hero__bok > .btn-row { margin-top: var(--s-5); }
+  .srovnani.hero__srovnani { min-height: 320px; margin-top: var(--s-7); }
+}
+
+/* Zahrady před a po (Promeny.tsx): řádek = jedna zahrada. Název vlevo, věta od sloupce 7, pod nimi
+   dvě stejně velké fotky téhož místa; štítek „Před" světlý, „Po" v zelené značky. */
+.promeny__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-7); }
+.promena { display: flex; flex-direction: column; gap: var(--s-5); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.promena__head { display: grid; gap: var(--s-2) var(--gutter); }
+.promena__nazev { font: var(--display-weight) clamp(24px, 2.1vw, 30px)/1.15 var(--font-display); font-stretch: var(--display-stretch, 100%); letter-spacing: var(--display-tracking); }
+.promena__head > p:not(.promena__nazev) { max-width: 52ch; }
+.promena__dvojice { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.promena__foto { position: relative; margin: 0; aspect-ratio: 3 / 2; border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+.promena__foto > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.promena__tag { position: absolute; top: 12px; left: 12px; padding: 8px 14px; border-radius: 999px; background: var(--p-bg); color: var(--p-ink); font: 500 14px/1 var(--font-text); }
+.promena__tag--po { background: var(--p-accent); color: var(--p-accent-ink); }
+.promeny__foot { margin-top: var(--s-6); }
+@media (min-width: 640px) { .promena__dvojice { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); } }
+@media (min-width: 1024px) {
+  .promeny__list, .promena { flex: 1 0 auto; }
+  .promena__head { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: baseline; }
+  .promena__nazev { grid-column: 1 / span 6; }
+  .promena__head > p:not(.promena__nazev) { grid-column: 7 / -1; }
+  /* fotky si rozdělí výšku, která v sekci zbývá; neviditelná vložka (2 : 1) drží jejich nejmenší výšku */
+  .promena__dvojice { flex: 1 0 auto; grid-template-rows: minmax(0, 1fr); }
+  .promena__dvojice::before { content: ""; grid-area: 1 / 1; align-self: start; aspect-ratio: 2 / 1; visibility: hidden; pointer-events: none; }
+  .promena__foto { aspect-ratio: auto; min-height: 0; }
+  .promena__foto--pred { grid-area: 1 / 1; }
+  .promena__foto--po { grid-area: 1 / 2; }
+}
+
+/* Galerie (Galerie.tsx): stejně velké dlaždice v plných řadách. Na počítači pět řad vyplní obě
+   obrazovky sekce; na tabletu a telefonu má dlaždice poměr 3 : 2 a sekce je vysoká podle obsahu. */
+@media (min-width: 640px) { .fotky--4 { --cols: 4; } }
+@media (max-width: 639px) { .fotky > .je-siroka { grid-column: span 2; } }
+@media (min-width: 1024px) {
+  .fotky--plna { flex: 1 0 auto; grid-auto-rows: minmax(150px, 1fr); }
+  .fotky--plna .fotka { aspect-ratio: auto; }
+}
+
+/* Realizace — co děláme: čtyři práce vedle sebe, fotka nad názvem. Řádky mřížky jsou společné
+   (subgrid), takže fotky jsou stejně vysoké a názvy i texty začínají ve stejné výšce. */
+.umime { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7) var(--gutter); }
+.umime__prace { display: flex; flex-direction: column; gap: var(--s-2); }
+.umime__foto { position: relative; margin: 0 0 var(--s-3); aspect-ratio: 3 / 2; border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+.umime__foto > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.umime__prace > h3 { font: var(--display-weight) clamp(22px, 1.8vw, 26px)/1.2 var(--font-display); font-stretch: var(--display-stretch, 100%); letter-spacing: var(--display-tracking); }
+@media (min-width: 640px) { .umime { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) {
+  .umime { flex: 1 0 auto; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(240px, 1fr) auto auto; row-gap: var(--s-2); }
+  .umime__prace { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: 0; }
+  .umime__foto { aspect-ratio: auto; }
+}
+
+/* ══ Posuvník před/po (Srovnani.tsx, prosinec 2026) ═════════════════════════════════════
+   Jeden rám, v něm obě fotky téhož místa na sobě: vlevo od dělicí čáry „Před", vpravo „Po".
+   --pos = kolik procent šířky patří fotce „Před". Čára má uprostřed kulatý knoflík se šipkami
+   a u něj štítky, které u kraje rámu zmizí. Táhne se kdekoli v rámu; svislé rolování prstem
+   zůstává stránce (touch-action: pan-y).
+
+   Fotky na sebe sedí díky výřezům (--vx, --vy, --vw z promeny.ts): obě leží ve stejném „plátně"
+   4 : 3, které rám vyplní jako object-fit: cover — proto si sednou v rámu jakéhokoli tvaru.
+   --fx / --fy říká, která část plátna zůstane vidět, když se nevejde celé. Prohlížeč bez jednotek
+   cqw/cqh ukáže obě fotky obyčejně přes celý rám (bez dorovnání). */
+.srovnani {
+  --pos: 50%; --knob-y: 50%;
+  position: relative; overflow: hidden; aspect-ratio: 4 / 3; margin: 0;
+  border-radius: var(--r-lg); background: var(--surface);
+  container-type: size; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none;
+}
+.srovnani__vrstva { position: absolute; inset: 0; overflow: hidden; }
+.srovnani__vrstva--pred { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.srovnani__platno { position: absolute; inset: 0; }
+.srovnani__platno > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+@supports (width: 1cqw) {
+  .srovnani__platno {
+    --w: max(100cqw, calc(100cqh * 4 / 3));
+    inset: auto; width: var(--w); height: calc(var(--w) * 3 / 4);
+    left: calc((100cqw - var(--w)) * var(--fx, .5)); top: calc((100cqh - var(--w) * 3 / 4) * var(--fy, .5));
+  }
+  .srovnani__platno > img {
+    inset: auto; width: calc(100% / var(--vw, 1)); height: auto; object-fit: fill;
+    left: calc(-100% * var(--vx, 0) / var(--vw, 1)); top: calc(-100% * var(--vy, 0) / var(--vw, 1));
+  }
+}
+/* vrstva přes celý rám: čára, knoflík a štítky se v ní posouvají podle --pos */
+.srovnani__delic { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.srovnani__delic::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px;
+  background: var(--p-bg); box-shadow: 0 0 0 1px rgb(29 33 25 / .28);
+}
+.srovnani__knoflik {
+  position: absolute; top: var(--knob-y); left: var(--pos); display: grid; place-items: center;
+  width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%;
+  background: var(--p-accent); color: var(--p-accent-ink);
+  box-shadow: 0 0 0 4px rgb(248 247 241 / .92), 0 10px 24px -8px rgb(29 33 25 / .6);
+  transition: transform .2s var(--ease, ease);
+}
+.srovnani__knoflik svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.srovnani:hover .srovnani__knoflik, .srovnani.is-dragging .srovnani__knoflik { transform: scale(1.08); }
+/* fokus z klávesnice: kroužek stavebnice (system.css) na světlém podkladu, aby byl vidět na každé fotce */
+.srovnani__knoflik:focus-visible { border-radius: 50%; outline-offset: 4px; box-shadow: 0 0 0 9px rgb(248 247 241 / .94), 0 10px 24px -8px rgb(29 33 25 / .6); }
+.srovnani__stitek {
+  position: absolute; top: var(--knob-y); transform: translateY(-50%); padding: 8px 14px; border-radius: 999px;
+  font: 500 14px/1 var(--font-text); white-space: nowrap; transition: opacity .25s;
+}
+.srovnani__stitek > span { display: block; }
+.srovnani__stitek--pred { right: calc(100% - var(--pos) + 38px); background: var(--p-bg); color: var(--p-ink); }
+.srovnani__stitek--po { left: calc(var(--pos) + 38px); background: var(--p-accent); color: var(--p-accent-ink); }
+.srovnani[data-side="pred"] .srovnani__stitek--po, .srovnani[data-side="po"] .srovnani__stitek--pred { opacity: 0; }
+/* úvod: než se skript rozběhne, je vidět celá fotka „Před" (hotová zahrada pak přejede zprava) */
+@media (prefers-reduced-motion: no-preference) {
+  html.mo-js .srovnani[data-uvod]:not([data-ready]) { --pos: 100%; }
+}
+/* blok jen s posuvníkem pod nadpisem sekce (realizace): rám vezme zbytek obrazovky, na telefonu
+   a tabletu taky — jediný rám 4 : 3 by pod sebou nechal prázdno */
+.srovnani.srovnani--fit { flex: 1 1 0; aspect-ratio: auto; min-height: 257px; }
+@media (min-width: 1024px) { .srovnani.srovnani--fit { min-height: 320px; } }
+
+/* Zahrady před a po s posuvníkem (PromenyPosuvne.tsx): dvě nebo tři zahrady vedle sebe, u každé
+   rám s posuvníkem, název a věta. Na počítači mají zahrady společné řádky (subgrid): rámy jsou
+   stejně vysoké a vezmou si výšku, která v sekci zbude. */
+.posuvne__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7) var(--gutter); }
+.posuvna { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
+.posuvna > .srovnani { margin-bottom: var(--s-3); }
+.posuvna > p:not(.promena__nazev) { max-width: 52ch; }
+@media (min-width: 1024px) {
+  .posuvne__list { flex: 1 0 auto; grid-template-rows: minmax(260px, 1fr) auto auto; row-gap: var(--s-2); }
+  .posuvne__list--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .posuvne__list--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .posuvna { display: grid; grid-row: span 3; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; gap: 0; }
+  .posuvna > * { grid-column: 1; }
+  .posuvna > .srovnani { aspect-ratio: auto; min-height: 0; margin-bottom: var(--s-3); }
+}
+
+/* Fotky, které patří k sobě, se ukážou naráz (skript v hlavičce, app/layout.tsx): do té doby je
+   vidět jen podklad rámu, pak se celá skupina (nebo řada) rozsvítí jedním krátkým prolnutím.
+   Bez skriptu se fotky ukazují hned. */
+html.spolu-js [data-spolu] img { opacity: 0; }
+@keyframes spolu-ukaz { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) { html.spolu-js { --spolu-anim: spolu-ukaz .45s var(--m-ease, ease) both; } }

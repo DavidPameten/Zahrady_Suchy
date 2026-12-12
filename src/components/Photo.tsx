@@ -54,17 +54,19 @@ export default function Photo({
   // src = nejmenší varianta ≥ 960 px (fallback pro prohlížeče bez srcSet)
   const fallback = widths.find((w) => w >= 960) ?? widths[widths.length - 1];
   return (
+    // pořadí atributů: loading a sizes před srcSet a src — u fotky vykreslené až v prohlížeči
+    // (SluzbyPeek) by jinak stahování začalo dřív, než se „lazy" a „sizes" nastaví
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={url(fallback)}
-      srcSet={widths.map((w) => `${url(w)} ${w}w`).join(", ")}
-      sizes={sizes}
-      width={width}
-      height={height}
-      alt={alt}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}
       decoding="async"
+      width={width}
+      height={height}
+      alt={alt}
+      sizes={sizes}
+      srcSet={widths.map((w) => `${url(w)} ${w}w`).join(", ")}
+      src={url(fallback)}
       className={className}
       style={style}
       hidden={hidden}

@@ -2,35 +2,19 @@ import type { Metadata } from "next";
 import { SITE, withBase } from "@/config";
 import { stranka } from "@/meta";
 import Site, { AKCE, ZAVOLAT } from "@/components/Site";
-import HeroSplit from "@/components/HeroSplit";
+import HeroPredPo from "@/components/HeroPredPo";
 import Photo, { sizesFor } from "@/components/Photo";
 import { alt } from "@/data/fotky";
-import { SLUZBY } from "@/data/sluzby";
+import SluzbyPeek from "@/components/SluzbyPeek";
+import PromenyPosuvne from "@/components/PromenyPosuvne";
+import { POSUVNE } from "@/data/promeny";
 
 export const metadata: Metadata = stranka({ description: SITE.description, path: "/" });
 
-/* Rozdáno skillem (moments.mjs pick --page service --count 2):
-   picture-develops (#o-nas) a photo-chapters (#promena). Hero nese původní úvodní fotku
-   a Šimonův slogan; kapitoly #promena vyprávějí, jak vznikla právě tahle zahrada
-   (poslední kapitola je záměrně tatáž fotka jako hero). */
-
-const PROMENA = [
-  {
-    foto: "zalozeni-zahonu-kruh",
-    title: "Založení zahrady",
-    text: "Ocelová obruba vymezila kruhové posezení a\u00a0kolem něj se vysázely první trvalky.",
-  },
-  {
-    foto: "kruhove-posezeni-spalky",
-    title: "Hotové posezení",
-    text: "Štěrkový kruh s\u00a0dřevěnými špalky a\u00a0stojanem na houpací síť, za ním kvetoucí astry.",
-  },
-  {
-    foto: "zahrada-trvalky-podzim",
-    title: "Zahrada v\u00a0plné barvě",
-    text: "Astry, levandule a\u00a0okrasné trávy kolem posezení na podzim.",
-  },
-] as const;
+/* Úvod (HeroPredPo): Šimonův slogan a pod ním první zahrada „Před" a „Po" v jednom rámu
+   s posuvníkem. Hned pod úvodem „Zahrady před a po" (PromenyPosuvne.tsx): další dvě zahrady,
+   každá se svým posuvníkem. Kromě posuvníků se na stránce hýbe jen fotka v #o-nas
+   (picture-develops ze skillu). */
 
 const KROKY = [
   {
@@ -50,48 +34,46 @@ const KROKY = [
   },
 ] as const;
 
-/** Kapitoly fotek: na šířku obsahu, na tabletu a telefonu na výšku ořez do vysokého rámečku. */
-const CHAPTER_SIZES = "(min-width: 1280px) 1280px, (min-width: 1024px) 100vw, (orientation: portrait) 200vw, 100vw";
+/** Na telefonu je fotka pod textem v rámečku 4 : 5 (asi 342 × 428 px, globals.css).
+    Výřez z fotky na šířku pak potřebuje zdroj kolem 580 px. */
+const TALL_PHONE = "580px";
 
 export default function Home() {
   return (
     <Site current="uvod" close={{ foto: "chodnik-zahony-trvalek", alt: alt("chodnik-zahony-trvalek"), pos: "50% 60%" }}>
-      <HeroSplit
+      <HeroPredPo
         kicker="Návrhy, realizace a&nbsp;údržba zahrad"
-        title="Zahrada. Místo nekonečných možností."
+        title={
+          <>
+            Zahrada. <span className="veta">Místo nekonečných možností.</span>
+          </>
+        }
         lead="Stačí je objevit. Navrhujeme, zakládáme a&nbsp;udržujeme zahrady v&nbsp;Českých Budějovicích a&nbsp;po celém Jihočeském kraji."
         primary={AKCE}
         secondary={ZAVOLAT}
-        foto="zahrada-trvalky-podzim"
-        pos="45% 55%"
+        promena={POSUVNE[0]}
       />
 
-      <section className="section" id="promena" data-moment="photo-chapters" aria-labelledby="promena-h">
-        <div className="wrap mo-ph">
-          <div className="mo-ph__head">
-            <h2 id="promena-h">Proměna jedné zahrady</h2>
-            <p>Zahrada z&nbsp;úvodní fotky: od založení po plnou barvu.</p>
-          </div>
-          <ol className="mo-ph__list">
-            {PROMENA.map((ch) => (
-              <li className="mo-ph__ch" key={ch.foto}>
-                <figure className="mo-ph__pic">
-                  <Photo name={ch.foto} alt={alt(ch.foto)} sizes={CHAPTER_SIZES} />
-                </figure>
-                <h3>{ch.title}</h3>
-                <p>{ch.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <PromenyPosuvne
+        id="promeny"
+        title={<>Zahrady před a&nbsp;po</>}
+        lead={<>Stejné místo na začátku prací a&nbsp;po dokončení.</>}
+        items={POSUVNE.slice(1, 3)}
+        foot={
+          <a className="link" href={withBase("/galerie/#promeny")}>
+            Další zahrady před a&nbsp;po v&nbsp;galerii
+          </a>
+        }
+      />
 
-      <section className="section" id="o-nas" aria-labelledby="onas-h">
+      <section className="section ground-surface" id="o-nas" aria-labelledby="onas-h">
         <div className="wrap">
           <div className="grid fill split-fill">
             <div className="span-6">
               <div className="section-head">
-                <h2 id="onas-h">Zahrada jako další část Vašeho bydlení</h2>
+                <h2 id="onas-h">
+                  Zahrada jako další část Vašeho bydlení
+                </h2>
                 <p>Dovolte nám být u&nbsp;toho s&nbsp;Vámi.</p>
               </div>
               <div className="stack-4 onas">
@@ -118,7 +100,7 @@ export default function Home() {
               data-moment="picture-develops"
               data-moment-opts={JSON.stringify({ look: "film" })}
             >
-              <Photo name="posezeni-pod-brizou" alt={alt("posezeni-pod-brizou")} sizes={sizesFor("posezeni-pod-brizou", 628, 708)} />
+              <Photo name="posezeni-pod-brizou" alt={alt("posezeni-pod-brizou")} sizes={sizesFor("posezeni-pod-brizou", 628, 708, TALL_PHONE)} />
             </figure>
           </div>
         </div>
@@ -126,11 +108,13 @@ export default function Home() {
 
       <section className="section" id="postup" aria-labelledby="postup-h">
         <div className="wrap">
-          <div className="section-head">
-            <h2 id="postup-h">Tři kroky k&nbsp;Vaší zahradě</h2>
+          <div className="section-head head-split">
+            <h2 id="postup-h">
+              Tři kroky k&nbsp;Vaší zahradě
+            </h2>
             <p>O&nbsp;hotovou zahradu se pak postaráme i&nbsp;dál — pravidelnou údržbou zeleně.</p>
           </div>
-          <div className="grid">
+          <div className="grid" data-spolu="rady">
             {KROKY.map((k, i) => (
               <article className="card card--row span-4" key={k.foto}>
                 <span className="step-num">{i + 1}</span>
@@ -150,39 +134,26 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" id="sluzby" aria-labelledby="sluzby-h">
+      {/* Služby: seznam vedle fotky, která se mění podle řádku pod ukazatelem (SluzbyPeek).
+          Slova vlevo, fotka vpravo na společné lince splitů (sloupec 7) přes výšku sekce; na telefonu
+          jsou slova první obrazovka sekce a fotka druhá. */}
+      <section className="section ground-surface" id="sluzby" aria-labelledby="sluzby-h">
         <div className="wrap">
-          <div className="grid fill split-fill">
-            <div className="span-5">
+          <SluzbyPeek
+            head={
               <div className="section-head">
                 <h2 id="sluzby-h">Návrh, realizace a&nbsp;údržba zahrad</h2>
                 <p>Zahradu s&nbsp;Vámi projdeme celou cestou, od první čáry v&nbsp;návrhu po pravidelnou péči.</p>
               </div>
-              <ul className="rows">
-                {SLUZBY.map((s) => (
-                  <li key={s.slug}>
-                    <a className="rows__name" href={withBase(`/${s.slug}/`)}>
-                      {s.nazev}
-                    </a>
-                    <p>{s.radek}</p>
-                  </li>
-                ))}
-              </ul>
+            }
+            foot={
               <p>
                 <a className="link" href={withBase("/galerie/")}>
                   Prohlédnout zahrady v&nbsp;galerii
                 </a>
               </p>
-            </div>
-            <div className="frame frame--photo frame--fill span-6 start-7">
-              <Photo
-                name="zahon-u-terasy-gabiony"
-                alt={alt("zahon-u-terasy-gabiony")}
-                className="frame__img"
-                sizes={sizesFor("zahon-u-terasy-gabiony", 628, 708)}
-              />
-            </div>
-          </div>
+            }
+          />
         </div>
       </section>
     </Site>

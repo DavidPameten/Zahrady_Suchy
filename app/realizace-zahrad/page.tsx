@@ -4,8 +4,10 @@ import Site, { AKCE, ZAVOLAT } from "@/components/Site";
 import HeroSplit from "@/components/HeroSplit";
 import Photo, { sizesFor, type PhotoName } from "@/components/Photo";
 import Faq from "@/components/Faq";
+import Srovnani from "@/components/Srovnani";
 import { alt } from "@/data/fotky";
 import { FAQ_REALIZACE } from "@/data/faq";
+import { POSUVNE } from "@/data/promeny";
 
 export const metadata: Metadata = stranka({
   title: "Realizace zahrad",
@@ -14,8 +16,11 @@ export const metadata: Metadata = stranka({
   path: "/realizace-zahrad/",
 });
 
-/* Rozdáno skillem: moment pinned-chapters (#co-umime) — sekce drží na
-   obrazovce, zatímco se posouvají čtyři kroky; fotka vpravo se mění s nimi. */
+/* #promena: zahrada ve svahu „Před" a „Po" v jednom rámu s posuvníkem (stejná dvojice jako v galerii). */
+const SVAH = POSUVNE.find((p) => p.id === "svah")!;
+
+/* #co-umime: čtyři práce vedle sebe, každá se svou fotkou — stránka se posouvá normálně,
+   nic se nepřipíná k obrazovce ani nepřepíná. */
 
 const UMIME: { foto: PhotoName; title: string; text: string }[] = [
   {
@@ -54,47 +59,39 @@ export default function RealizaceZahrad() {
         secondary={ZAVOLAT}
         foto="nova-zahrada-terasa"
         pos="50% 60%"
+        druha={{ foto: "dvur-bazen-zalozeni", pos: "50% 70%" }}
       />
 
-      <section
-        className="section"
-        id="co-umime"
-        data-moment="pinned-chapters"
-        style={{ "--h": 2 } as React.CSSProperties}
-        aria-labelledby="co-umime-h"
-      >
-        <div className="wrap mo-pc__grid">
-          <div className="mo-pc__text">
-            <h2 id="co-umime-h">Co při realizaci zahrady děláme</h2>
-            <ol className="mo-pc__steps">
-              {UMIME.map((u) => (
-                <li className="mo-pc__step" key={u.foto}>
-                  <h3>{u.title}</h3>
-                  <p>{u.text}</p>
-                  <figure className="mo-pc__visual">
-                    <Photo name={u.foto} alt={alt(u.foto)} sizes={sizesFor(u.foto, 628, 600)} />
-                  </figure>
-                </li>
-              ))}
-            </ol>
+      <section className="section" id="co-umime" aria-labelledby="co-umime-h">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="co-umime-h">
+              Co při realizaci zahrady děláme
+            </h2>
           </div>
-          <div className="mo-pc__visuals frame"></div>
+          <ul className="umime" data-spolu="rady">
+            {UMIME.map((u) => (
+              <li className="umime__prace" key={u.foto}>
+                <figure className="umime__foto">
+                  <Photo name={u.foto} alt={alt(u.foto)} sizes={sizesFor(u.foto, 302, 460, [342, 228])} />
+                </figure>
+                <h3>{u.title}</h3>
+                <p>{u.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       <section className="section" id="promena" aria-labelledby="promena-h">
         <div className="wrap">
-          <div className="section-head">
-            <h2 id="promena-h">Proměna zahrady ve svahu</h2>
+          <div className="section-head head-split">
+            <h2 id="promena-h">
+              Proměna zahrady ve svahu
+            </h2>
             <p>Stejné místo ve svahu při terénních úpravách a&nbsp;po dokončení zpevněné plochy.</p>
           </div>
-          <div className="grid fit dvojice">
-            {(["terenni-upravy-svah", "sterkova-plocha-hotovo"] as const).map((f) => (
-              <div className="frame frame--photo span-6" key={f}>
-                <Photo name={f} alt={alt(f)} className="frame__img" sizes={sizesFor(f, 628, 558)} />
-              </div>
-            ))}
-          </div>
+          <Srovnani className="srovnani--fit" promena={SVAH} ramec={[1280, 560]} tablet={[928, 860]} telefon={[342, 560]} />
         </div>
       </section>
 

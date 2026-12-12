@@ -36,6 +36,7 @@ export default function UdrzbaZelene() {
         secondary={ZAVOLAT}
         foto="zahon-denivky-detail"
         pos="60% 60%"
+        druha={{ foto: "trapatky-hortenzie-plot", pos: "50% 60%" }}
       />
 
       <section className="section" id="pece" aria-labelledby="pece-h">
@@ -43,7 +44,9 @@ export default function UdrzbaZelene() {
           <div className="grid fill split-fill">
             <div className="span-5">
               <div className="section-head">
-                <h2 id="pece-h">Co údržba zeleně zahrnuje</h2>
+                <h2 id="pece-h">
+                  Co údržba zeleně zahrnuje
+                </h2>
                 <p>
                   Založením trávníku a&nbsp;vysázením rostlin péče o&nbsp;zahradu nekončí. Jsme připraveni Vám
                   pomoci dlouhodobě s&nbsp;Vaší zahradou. Pravidelná údržba zeleně prodlužuje životnost Vaší
@@ -70,13 +73,15 @@ export default function UdrzbaZelene() {
         </div>
       </section>
 
-      <section className="section" id="stromy" aria-labelledby="stromy-h">
+      <section className="section ground-surface" id="stromy" aria-labelledby="stromy-h">
         <div className="wrap">
-          <div className="section-head">
-            <h2 id="stromy-h">Řez a&nbsp;kácení stromů v&nbsp;zahradě</h2>
+          <div className="section-head head-split">
+            <h2 id="stromy-h">
+              Řez a&nbsp;kácení stromů v&nbsp;zahradě
+            </h2>
             <p>Výškové řezy ze žebříku, postupné kácení tam, kde už strom nejde zachovat, i&nbsp;prořezávka přerostlých živých plotů.</p>
           </div>
-          <div className="grid fit trojice">
+          <div className="grid fit trojice" data-spolu="rady">
             {STROMY.map((f) => (
               <div className="frame frame--photo span-4" key={f}>
                 <Photo name={f} alt={alt(f)} className="frame__img" sizes={sizesFor(f, 405, 558)} />
